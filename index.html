@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Style Match + Confidence Check | KOHLER</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@vapi-ai/web@latest/dist/vapi.umd.js"></script>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="navbar-logo">KOHLER</div>
+    <div class="navbar-tagline">Style Match + Confidence Check</div>
+    <div class="navbar-actions"> <a class="navbar-link" onclick="resetAll()">Start Over</a> <a class="navbar-link" href="https://www.kohler.com" target="_blank">Kohler.com ↗</a> </div>
+  </nav>
+  <div id="toast"></div>
+  <div id="loading-overlay">
+    <div class="loader-ring"></div>
+    <p id="loading-text">Loading…</p>
+  </div> <!-- SCREEN 1 — QUIZ -->
+  <div id="screen-quiz" class="screen active">
+    <section class="hero">
+      <p class="hero-eyebrow">Personalized for you</p>
+      <h1><strong>Find your perfect</strong> Kohler fixture bundle</h1>
+      <p>Answer 4 quick questions. We'll match compatible fixtures to your style and show exactly how they install.</p>
+      <div class="step-indicator">
+        <div class="step-pill active">
+          <div class="step-num">1</div>Style Match
+        </div>
+        <div class="step-pill">
+          <div class="step-num">2</div>Confidence Check
+        </div>
+      </div>
+    </section>
+    <div class="container">
+      <div class="section-label">Step 1 of 2</div>
+      <h2 class="section-title"><strong>Style Match</strong> Quiz</h2>
+      <p class="section-sub">Tell us about your bathroom vision. We'll surface 3 curated bundles that fit together.</p>
+      <div class="divider"></div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="quiz-progress" style="width:0%"></div>
+      </div>
+      <div class="quiz-block">
+        <p class="quiz-q">1 · How would you describe your bathroom style?</p>
+        <div class="quiz-grid">
+          <div class="quiz-card" data-q="1" data-v="modern" onclick="selectCard(this)"> <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&q=70" alt="Modern" loading="lazy" /> <span class="check-badge">✓</span>
+            <div class="quiz-card-body">
+              <div class="quiz-card-label">Modern</div>
+              <div class="quiz-card-desc">Clean lines, matte finishes, minimal clutter</div>
+            </div>
+          </div>
+          <div class="quiz-card" data-q="1" data-v="classic" onclick="selectCard(this)"> <img src="https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=400&q=70" alt="Classic" loading="lazy" /> <span class="check-badge">✓</span>
+            <div class="quiz-card-body">
+              <div class="quiz-card-label">Classic</div>
+              <div class="quiz-card-desc">Timeless silhouettes, polished chrome, detail</div>
+            </div>
+          </div>
+          <div class="quiz-card" data-q="1" data-v="spa" onclick="selectCard(this)"> <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400&q=70" alt="Spa" loading="lazy" /> <span class="check-badge">✓</span>
+            <div class="quiz-card-body">
+              <div class="quiz-card-label">Spa / Retreat</div>
+              <div class="quiz-card-desc">Warm tones, rainfall, wellness-focused</div>
+            </div>
+          </div>
+          <div class="quiz-card" data-q="1" data-v="transitional" onclick="selectCard(this)"> <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?w=400&q=70" alt="Transitional" loading="lazy" /> <span class="check-badge">✓</span>
+            <div class="quiz-card-body">
+              <div class="quiz-card-label">Transitional</div>
+              <div class="quiz-card-desc">Modern meets classic, versatile and balanced</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="quiz-block">
+        <p class="quiz-q">2 · Which finish appeals to you most?</p>
+        <div class="pill-options"> <button class="pill-btn" data-q="2" data-v="matte-black" onclick="selectPill(this)">Matte Black</button> <button class="pill-btn" data-q="2" data-v="polished-chrome" onclick="selectPill(this)">Polished Chrome</button> <button class="pill-btn" data-q="2" data-v="brushed-nickel" onclick="selectPill(this)">Brushed Nickel</button> <button class="pill-btn" data-q="2" data-v="vibrant-gold" onclick="selectPill(this)">Vibrant Brushed Gold</button> <button class="pill-btn" data-q="2" data-v="oil-bronze" onclick="selectPill(this)">Oil-Rubbed Bronze</button> </div>
+      </div>
+      <div class="quiz-block">
+        <p class="quiz-q">3 · How many holes does your sink / vanity have?</p>
+        <div class="pill-options"> <button class="pill-btn" data-q="3" data-v="1" onclick="selectPill(this)">1 hole</button> <button class="pill-btn" data-q="3" data-v="3" onclick="selectPill(this)">3 holes (standard)</button> <button class="pill-btn" data-q="3" data-v="widespread" onclick="selectPill(this)">Widespread (8"+)</button> <button class="pill-btn" data-q="3" data-v="unsure" onclick="selectPill(this)">Not sure</button> </div>
+      </div>
+      <div class="quiz-block">
+        <p class="quiz-q">4 · What's your shower situation?</p>
+        <div class="pill-options"> <button class="pill-btn" data-q="4" data-v="tub-shower" onclick="selectPill(this)">Tub + Shower combo</button> <button class="pill-btn" data-q="4" data-v="shower-only" onclick="selectPill(this)">Shower only</button> <button class="pill-btn" data-q="4" data-v="freestanding" onclick="selectPill(this)">Freestanding tub</button> <button class="pill-btn" data-q="4" data-v="none" onclick="selectPill(this)">No shower, sink only</button> </div>
+      </div> <button class="btn btn-primary" id="find-btn" onclick="showBundles()" disabled> <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg> Find My Bundles </button>
+    </div>
+  </div> <!-- SCREEN 2 — BUNDLES -->
+  <div id="screen-bundles" class="screen">
+    <section class="hero">
+      <p class="hero-eyebrow">Your personalized matches</p>
+      <h1><strong>3 bundles</strong> curated for your style</h1>
+      <p>Every product in each bundle works together visually and technically. Select one to see the Confidence Check.</p>
+      <div class="step-indicator">
+        <div class="step-pill done">
+          <div class="step-num">✓</div>Style Match
+        </div>
+        <div class="step-pill active">
+          <div class="step-num">2</div>Confidence Check
+        </div>
+      </div>
+    </section>
+    <div class="container">
+      <div class="section-label">Step 2 of 2 — Choose a Bundle</div>
+      <h2 class="section-title">Select your <strong>Bundle</strong></h2>
+      <p class="section-sub">Choose the bundle that resonates most. We'll confirm compatibility and show exactly how it installs.</p>
+      <div class="divider"></div>
+      <div class="bundles-grid" id="bundles-grid"></div>
+      <div class="btn-row"> <button class="btn btn-secondary" onclick="goBack('screen-quiz','screen-bundles')">← Retake Quiz</button> <button class="btn btn-primary" id="check-btn" onclick="showConfidence()" disabled> <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg> Run Confidence Check </button> </div>
+    </div>
+  </div> <!-- SCREEN 3 — CONFIDENCE CHECK -->
+  <div id="screen-confidence" class="screen">
+    <section class="hero">
+      <p class="hero-eyebrow">Compatibility Confirmed</p>
+      <h1><strong>Confidence Check</strong></h1>
+      <p id="conf-hero-sub">Here's exactly how your selected bundle fits and installs.</p>
+      <div class="step-indicator">
+        <div class="step-pill done">
+          <div class="step-num">✓</div>Style Match
+        </div>
+        <div class="step-pill done">
+          <div class="step-num">✓</div>Confidence Check
+        </div>
+      </div>
+    </section>
+    <div class="container">
+      <div id="conf-bundle-header"></div>
+      <div class="confidence-panel">
+        <p class="section-label">Installation Fit Visualization</p>
+        <h3 class="section-title sm"><strong>How it installs</strong></h3>
+        <p class="section-sub sm">Simplified diagram showing fixture placement and valve connection.</p>
+        <div class="fit-diagram">
+          <p class="fit-diagram-title" id="fit-diagram-title"></p> <svg class="install-svg" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg" id="fit-svg"></svg>
+          <p class="fit-diagram-note" id="fit-diagram-note"></p>
+        </div>
+        <p class="section-label">Compatibility Specs</p>
+        <h3 class="section-title sm"><strong>Plain-language</strong> compatibility</h3>
+        <div class="compat-list" id="compat-list"></div>
+        <div class="actions-row"> <button class="btn btn-primary" onclick="addToProject()">Add Bundle to Project Plan</button> <button class="btn btn-secondary" onclick="showToast('Installation guide opening...')">View Installation Guide</button> <button class="btn btn-secondary" onclick="goBack('screen-bundles','screen-confidence')">← Change Bundle</button> </div>
+      </div>
+      <div class="products-section">
+        <div class="section-label">What's included</div>
+        <h3 class="section-title"><strong>Full Bundle</strong> Product List</h3>
+        <div class="divider"></div>
+        <div id="bundle-products-detail"></div>
+        <div class="bundle-total-row">
+          <div>
+            <div class="total-label">Bundle Total</div>
+            <div id="bundle-total" class="total-price"></div>
+          </div> <button class="btn btn-primary" onclick="addToProject()">Add to Project Plan →</button>
+        </div>
+      </div>
+    </div>
+  </div> <!-- VOICE WIDGET -->
+  <div id="voice-widget">
+    <div id="transcript-box"></div>
+    <div id="voice-bubble" class="visible">👋 Hi! I'm your Kohler style advisor. Tap to ask me anything.</div> <button id="voice-btn" onclick="toggleVoice()" aria-label="Voice assistant"> <svg viewBox="0 0 24 24">
+        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3zm5.3 9.1a.9.9 0 0 0-1.8 0 3.5 3.5 0 0 1-7 0 .9.9 0 0 0-1.8 0 5.3 5.3 0 0 0 4.4 5.23V17H9.5a.9.9 0 0 0 0 1.8h5a.9.9 0 0 0 0-1.8h-1.6v-1.67A5.3 5.3 0 0 0 17.3 10.1z" />
+      </svg> <span class="voice-status-dot" id="voice-dot"></span> </button>
+    <div id="voice-label">Ask Kohler AI</div>
+  </div>
+  <script src="app.js"></script>
+</body>
+
+</html>
